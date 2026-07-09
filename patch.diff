@@ -1,0 +1,16 @@
+--- "/tmp/file_attachments/base64/--T4 Eco (Fusion x2, Converter x5).txt"
++++ "/tmp/file_attachments/base64/--T4 Eco (Fusion x2, Converter x5).txt"
+@@ -107,7 +107,10 @@
+
+ for i = 1, #builderNames do
+     local builderName = builderNames[i]
+-    local nBuildOptions = #unitDefs[builderName].buildoptions
+-    unitDefs[builderName].buildoptions[nBuildOptions + 1] = armdf
+-    unitDefs[builderName].buildoptions[nBuildOptions + 2] = lootboxplatinum
++    if unitDefs[builderName] then
++        unitDefs[builderName].buildoptions = unitDefs[builderName].buildoptions or {}
++        local nBuildOptions = #unitDefs[builderName].buildoptions
++        unitDefs[builderName].buildoptions[nBuildOptions + 1] = armdf
++        unitDefs[builderName].buildoptions[nBuildOptions + 2] = lootboxplatinum
++    end
+ end
