@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mods Base64</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #2c3e50;
+        }
+        .header-actions {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .btn-copy-all {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn-copy-all:hover {
+            background-color: #2ecc71;
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 20px;
+            flex: 1;
+            min-height: 0;
+        }
+        /* To make 5 items look good in 3x2 grid, we can center the last row if needed, or just let them fill. */
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+            overflow: hidden;
+        }
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #2980b9;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .base64-content {
+            flex: 1;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            resize: none;
+            width: 100%;
+            overflow-y: auto;
+            word-wrap: break-word;
+            margin-bottom: 10px;
+        }
+        .btn-copy {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        .btn-copy:hover {
+            background-color: #2980b9;
+        }
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 4px;
+            padding: 16px;
+            position: fixed;
+            z-index: 1;
+            left: 50%;
+            bottom: 30px;
+            font-size: 16px;
+            transform: translateX(-50%);
+        }
+        .toast.show {
+            visibility: visible;
+            -webkit-animation: fadein 0.5s, fadeout 0.5s 2.5s;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+        @-webkit-keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+        @keyframes fadein {
+            from {bottom: 0; opacity: 0;}
+            to {bottom: 30px; opacity: 1;}
+        }
+        @-webkit-keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+        @keyframes fadeout {
+            from {bottom: 30px; opacity: 1;}
+            to {bottom: 0; opacity: 0;}
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mods Base64 Converter</h1>
+
+    <div class="header-actions">
+        <button class="btn-copy-all" onclick="copyAll()">Copy Tất Cả (All Mods)</button>
+    </div>
+
+    <div class="grid-container">
+
+        <div class="card">
+            <h2 title="-- MIRV NUKE by CrossGamer">-- MIRV NUKE by CrossGamer</h2>
+            <textarea id="mod-0" class="base64-content" readonly>LS0gTUlSViBOVUtFIGJ5IENyb3NzR2FtZXIKbG9jYWwgZnVuY3Rpb24gYWRkTUlSVlRvU2lsbyh1bml0TmFtZSwgd2VhcG9uTmFtZSkgCiAgICBpZiBVbml0RGVmc1t1bml0TmFtZV0gYW5kIFVuaXREZWZzW3VuaXROYW1lXS53ZWFwb25kZWZzIGFuZCBVbml0RGVmc1t1bml0TmFtZV0ud2VhcG9uZGVmc1t3ZWFwb25OYW1lXSB0aGVuIAogICAgICAgIGxvY2FsIHdkZWZzID0gVW5pdERlZnNbdW5pdE5hbWVdLndlYXBvbmRlZnMgCiAgICAgICAgbG9jYWwgbW90aGVyTnVrZSA9IHdkZWZzW3dlYXBvbk5hbWVdIAogICAgICAgICAKICAgICAgICBsb2NhbCBjaGlsZE51a2UgPSB7fSAKICAgICAgICBmb3IgaywgdiBpbiBwYWlycyhtb3RoZXJOdWtlKSBkbyAKICAgICAgICAgICAgaWYgdHlwZSh2KSA9PSAidGFibGUiIHRoZW4gCiAgICAgICAgICAgICAgICBjaGlsZE51a2Vba10gPSB7fSAKICAgICAgICAgICAgICAgIGZvciBrMiwgdjIgaW4gcGFpcnModikgZG8gY2hpbGROdWtlW2tdW2syXSA9IHYyIGVuZCAKICAgICAgICAgICAgZWxzZSAKICAgICAgICAgICAgICAgIGNoaWxkTnVrZVtrXSA9IHYgCiAgICAgICAgICAgIGVuZCAKICAgICAgICBlbmQgCiAgICAgICAgIAogICAgICAgIGxvY2FsIGNoaWxkTmFtZSA9IHdlYXBvbk5hbWUgLi4gIl9taXJ2X2NoaWxkIiAKICAgICAgICBjaGlsZE51a2UubmFtZSA9IChjaGlsZE51a2UubmFtZSBvciAiTnVrZSIpIC4uICIgKE1JUlYgQ2hpbGQpIiAKICAgICAgICAgCiAgICAgICAgaWYgY2hpbGROdWtlLmN1c3RvbXBhcmFtcyB0aGVuIAogICAgICAgICAgICBjaGlsZE51a2UuY3VzdG9tcGFyYW1zLnNwZWNlZmZlY3QgPSBuaWwKICAgICAgICAgICAgY2hpbGROdWtlLmN1c3RvbXBhcmFtcy5jbHVzdGVyX2RlZiA9IG5pbAogICAgICAgICAgICBjaGlsZE51a2UuY3VzdG9tcGFyYW1zLnNoaWVsZF9hb2VfcGVuZXRyYXRpb24gPSBuaWwgCiAgICAgICAgZW5kIAogICAgICAgIAogICAgICAgIGNoaWxkTnVrZS53ZWFwb250eXBlID0gIkNhbm5vbiIKICAgICAgICBjaGlsZE51a2UucmFuZ2UgPSAxNTAwCiAgICAgICAgIAogICAgICAgIGlmIGNoaWxkTnVrZS5kYW1hZ2UgdGhlbiAKICAgICAgICAgICAgZm9yIGssIHYgaW4gcGFpcnMoY2hpbGROdWtlLmRhbWFnZSkgZG8gCiAgICAgICAgICAgICAgICBjaGlsZE51a2UuZGFtYWdlW2tdID0gbWF0aC5mbG9vcih2IC8gNikgCiAgICAgICAgICAgIGVuZCAKICAgICAgICBlbmQgCiAgICAgICAgIAogICAgICAgIHdkZWZzW2NoaWxkTmFtZV0gPSBjaGlsZE51a2UgCiAgICAgICAgIAogICAgICAgIG1vdGhlck51a2UuY3VzdG9tcGFyYW1zID0gbW90aGVyTnVrZS5jdXN0b21wYXJhbXMgb3Ige30gCiAgICAgICAgbW90aGVyTnVrZS5jdXN0b21wYXJhbXMuc3BlY2VmZmVjdCA9IG5pbAogICAgICAgIG1vdGhlck51a2UuY3VzdG9tcGFyYW1zLmNsdXN0ZXJfZGVmID0gY2hpbGROYW1lIAogICAgICAgIG1vdGhlck51a2UuY3VzdG9tcGFyYW1zLmNsdXN0ZXJfbnVtYmVyID0gNgogICAgICAgIG1vdGhlck51a2UuY3VzdG9tcGFyYW1zLnNoaWVsZF9hb2VfcGVuZXRyYXRpb24gPSBuaWwKICAgIGVuZCAKZW5kIAogCmFkZE1JUlZUb1NpbG8oImNvcnNpbG8iLCAiY3JibG1zc2wiKSAKYWRkTUlSVlRvU2lsbygiYXJtc2lsbyIsICJudWNsZWFyX21pc3NpbGUiKQphZGRNSVJWVG9TaWxvKCJsZWdzaWxvIiwgImxlZ2ljYm0iKQ</textarea>
+            <button class="btn-copy" onclick="copyText('mod-0', '-- MIRV NUKE by CrossGamer')">Copy Base64</button>
+        </div>
+
+        <div class="card">
+            <h2 title="-- by CrossGamer -- Antinuke to ICB">-- by CrossGamer -- Antinuke to ICB</h2>
+            <textarea id="mod-1" class="base64-content" readonly>LS0gYnkgQ3Jvc3NHYW1lciAtLSBBbnRpbnVrZSB0byBJQ0JNIFZpc3VhbHMKZm9yIG4sIGQgaW4gcGFpcnMoVW5pdERlZnMpIGRvCiAgICBpZiBkLndlYXBvbmRlZnMgdGhlbgogICAgICAgIGZvciBfLCB3RGVmIGluIHBhaXJzKGQud2VhcG9uZGVmcykgZG8KICAgICAgICAgICAgaWYgd0RlZi5pbnRlcmNlcHRvciA9PSAxIGFuZCB3RGVmLndlYXBvbnR5cGUgPT0gIlN0YXJidXJzdExhdW5jaGVyIiB0aGVuCiAgICAgICAgICAgICAgICB3RGVmLm1vZGVsID0gImNyYmxtc3NsLnMzbyIKICAgICAgICAgICAgICAgIHdEZWYuY2VndGFnID0gIk5VS0VUUkFJTCIKICAgICAgICAgICAgICAgIHdEZWYudGV4dHVyZTEgPSAibnVsbCIKICAgICAgICAgICAgICAgIHdEZWYudGV4dHVyZTIgPSAicmFpbGd1bnRyYWlsIgogICAgICAgICAgICAgICAgd0RlZi50ZXh0dXJlMyA9ICJudWxsIgogICAgICAgICAgICAgICAgd0RlZi5zbW9rZXNpemUgPSAzNQogICAgICAgICAgICAgICAgd0RlZi5zbW9rZXRpbWUgPSAxMzAKICAgICAgICAgICAgICAgIHdEZWYuZXhwbG9zaW9uZ2VuZXJhdG9yID0gImN1c3RvbTpuZXdudWtlY29yIgogICAgICAgICAgICAgICAgd0RlZi5zb3VuZHN0YXJ0ID0gIm51a2VsYXVuY2giCiAgICAgICAgICAgICAgICB3RGVmLnNvdW5kaGl0ID0gIm51a2Vjb3IiCiAgICAgICAgICAgICAgICB3RGVmLndlYXBvbnZlbG9jaXR5ID0gMTYwMAogICAgICAgICAgICAgICAgd0RlZi53ZWFwb25hY2NlbGVyYXRpb24gPSAxMDAKICAgICAgICAgICAgICAgIHdEZWYudHVybnJhdGUgPSA1NTAwCiAgICAgICAgICAgICAgICB3RGVmLm1ldGFscGVyc2hvdCA9IDMwMAogICAgICAgICAgICAgICAgd0RlZi5lbmVyZ3lwZXJzaG90ID0gMzc1MDAKICAgICAgICAgICAgICAgIHdEZWYuc3RvY2twaWxldGltZSA9IDUwIAogICAgICAgICAgICAgICAgd0RlZi5hcmVhb2ZlZmZlY3QgPSAxMDAwCiAgICAgICAgICAgICAgICB3RGVmLmltcHVsc2VmYWN0b3IgPSAwCiAgICAgICAgICAgICAgICB3RGVmLmltcHVsc2Vib29zdCA9IDAKICAgICAgICAgICAgICAgIHdEZWYuY3JhdGVybXVsdCA9IDAKICAgICAgICAgICAgICAgIAogICAgICAgICAgICAgICAgaWYgdHlwZSh3RGVmLmRhbWFnZSkgPT0gInRhYmxlIiB0aGVuCiAgICAgICAgICAgICAgICAgICAgZm9yIGssIF8gaW4gcGFpcnMod0RlZi5kYW1hZ2UpIGRvCiAgICAgICAgICAgICAgICAgICAgICAgIHdEZWYuZGFtYWdlW2tdID0gMAogICAgICAgICAgICAgICAgICAgIGVuZAogICAgICAgICAgICAgICAgZWxzZQogICAgICAgICAgICAgICAgICAgIHdEZWYuZGFtYWdlID0geyBkZWZhdWx0ID0gMCB9CiAgICAgICAgICAgICAgICBlbmQKICAgICAgICAgICAgICAgIAogICAgICAgICAgICBlbHNlaWYgd0RlZi5jdXN0b21wYXJhbXMgYW5kICh3RGVmLmN1c3RvbXBhcmFtcy5udWNsZWFyID09ICIxIiBvciB3RGVmLmN1c3RvbXBhcmFtcy5udWNsZWFyID09IDEpIHRoZW4KICAgICAgICAgICAgICAgIHdEZWYuc3RvY2twaWxldGltZSA9IDkwCiAgICAgICAgICAgIGVuZAogICAgICAgIGVuZAogICAgZW5kCmVuZA</textarea>
+            <button class="btn-copy" onclick="copyText('mod-1', '-- by CrossGamer -- Antinuke to ICB')">Copy Base64</button>
+        </div>
+
+        <div class="card">
+            <h2 title="-- by CrossGamer Portable shield">-- by CrossGamer Portable shield</h2>
+            <textarea id="mod-2" class="base64-content" readonly>LS0gYnkgQ3Jvc3NHYW1lciBQb3J0YWJsZSBzaGllbGQKaWYgVW5pdERlZnMgdGhlbgogICAgbG9jYWwgYXJtX21ldGFsID0gMzAwMCAqIDEuMgogICAgbG9jYWwgYXJtX2VuZXJneSA9IDU0MDAwICogMS4yCiAgICBsb2NhbCBhcm1fYnVpbGR0aW1lID0gNTUwMDAgKiAxLjIKICAgIAogICAgbG9jYWwgY29yX21ldGFsID0gMzIwMCAqIDEuMgogICAgbG9jYWwgY29yX2VuZXJneSA9IDU1MDAwICogMS4yCiAgICBsb2NhbCBjb3JfYnVpbGR0aW1lID0gNTUwMDAgKiAxLjIKICAgIAogICAgbG9jYWwgbGVnX21ldGFsID0gMzIwMCAqIDEuMgogICAgbG9jYWwgbGVnX2VuZXJneSA9IDU1MDAwICogMS4yCiAgICBsb2NhbCBsZWdfYnVpbGR0aW1lID0gNTUwMDAgKiAxLjIKCiAgICBsb2NhbCBwb3dlcnJlZ2VuZW5lcmd5ID0gNTYyLjUgKiAxLjEKCiAgICBsb2NhbCB1bml0c190b19tb2RpZnkgPSB7ImFybWNyb2MiLCAiY29yc2FsYSIsICJsZWdhbXBodGFuayJ9CiAgICBmb3IgXywgdW5pdE5hbWUgaW4gaXBhaXJzKHVuaXRzX3RvX21vZGlmeSkgZG8KICAgICAgICBsb2NhbCB1ZCA9IFVuaXREZWZzW3VuaXROYW1lXQogICAgICAgIGlmIHVkIHRoZW4KICAgICAgICAgICAgCiAgICAgICAgICAgIHVkLm5hbWUgPSAiTW9iaWxlIFNoaWVsZCIKICAgICAgICAgICAgdWQuZGVzY3JpcHRpb24gPSAiTW9iaWxlIFBsYXNtYSBEZWZsZWN0b3IiCiAgICAgICAgICAgIAogICAgICAgICAgICBpZiB1bml0TmFtZSA9PSAiYXJtY3JvYyIgdGhlbgogICAgICAgICAgICAgICAgdWQuYnVpbGRwaWMgPSAiQVJNR0FURS5ERFMiCiAgICAgICAgICAgICAgICB1ZC5tZXRhbGNvc3QgPSBhcm1fbWV0YWwKICAgICAgICAgICAgICAgIHVkLmVuZXJneWNvc3QgPSBhcm1fZW5lcmd5CiAgICAgICAgICAgICAgICB1ZC5idWlsZHRpbWUgPSBhcm1fYnVpbGR0aW1lCiAgICAgICAgICAgIGVsc2VpZiB1bml0TmFtZSA9PSAiY29yc2FsYSIgdGhlbgogICAgICAgICAgICAgICAgdWQuYnVpbGRwaWMgPSAiQ09SR0FURS5ERFMiCiAgICAgICAgICAgICAgICB1ZC5tZXRhbGNvc3QgPSBjb3JfbWV0YWwKICAgICAgICAgICAgICAgIHVkLmVuZXJneWNvc3QgPSBjb3JfZW5lcmd5CiAgICAgICAgICAgICAgICB1ZC5idWlsZHRpbWUgPSBjb3JfYnVpbGR0aW1lCiAgICAgICAgICAgIGVsc2VpZiB1bml0TmFtZSA9PSAibGVnYW1waHRhbmsiIHRoZW4KICAgICAgICAgICAgICAgIHVkLmJ1aWxkcGljID0gIkxFR0RFRkxFQ1RPUi5ERFMiCiAgICAgICAgICAgICAgICB1ZC5tZXRhbGNvc3QgPSBsZWdfbWV0YWwKICAgICAgICAgICAgICAgIHVkLmVuZXJneWNvc3QgPSBsZWdfZW5lcmd5CiAgICAgICAgICAgICAgICB1ZC5idWlsZHRpbWUgPSBsZWdfYnVpbGR0aW1lCiAgICAgICAgICAgIGVuZAoKICAgICAgICAgICAgdWQuY2FuYXR0YWNrID0gZmFsc2UKICAgICAgICAgICAgCiAgICAgICAgICAgIHVkLmN1c3RvbXBhcmFtcyA9IHVkLmN1c3RvbXBhcmFtcyBvciB7fQogICAgICAgICAgICB1ZC5jdXN0b21wYXJhbXMuc2hpZWxkX3Bvd2VyID0gNjE3NQogICAgICAgICAgICB1ZC5jdXN0b21wYXJhbXMuc2hpZWxkX3JhZGl1cyA9IDU1MAogICAgICAgICAgICAKICAgICAgICAgICAgdWQud2VhcG9ucyA9IHsKICAgICAgICAgICAgICAgIFsxXSA9IHsKICAgICAgICAgICAgICAgICAgICBkZWYgPSAiUkVQVUxTT1IiLAogICAgICAgICAgICAgICAgICAgIG9ubHl0YXJnZXRjYXRlZ29yeSA9ICJOT1RTVUIiLAogICAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgICAgIAogICAgICAgICAgICB1ZC53ZWFwb25kZWZzID0gdWQud2VhcG9uZGVmcyBvciB7fQogICAgICAgICAgICB1ZC53ZWFwb25kZWZzLnJlcHVsc29yID0gewogICAgICAgICAgICAgICAgYXZvaWRmZWF0dXJlID0gZmFsc2UsCiAgICAgICAgICAgICAgICBjcmF0ZXJhcmVhb2ZlZmZlY3QgPSAwLAogICAgICAgICAgICAgICAgY3JhdGVyYm9vc3QgPSAwLAogICAgICAgICAgICAgICAgY3JhdGVybXVsdCA9IDAsCiAgICAgICAgICAgICAgICBlZGdlZWZmZWN0aXZlbmVzcyA9IDAuMTUsCiAgICAgICAgICAgICAgICBuYW1lID0gIlBsYXNtYVJlcHVsc29yIiwKICAgICAgICAgICAgICAgIHNvdW5kaGl0d2V0ID0gInNpenpsZSIsCiAgICAgICAgICAgICAgICB3ZWFwb250eXBlID0gIlNoaWVsZCIsCiAgICAgICAgICAgICAgICBzaGllbGQgPSB7CiAgICAgICAgICAgICAgICAgICAgYWxwaGEgPSAwLjE3LAogICAgICAgICAgICAgICAgICAgIGFybW9ydHlwZSA9ICJzaGllbGRzIiwKICAgICAgICAgICAgICAgICAgICBleHRlcmlvciA9IHRydWUsCiAgICAgICAgICAgICAgICAgICAgZW5lcmd5dXBrZWVwID0gMCwKICAgICAgICAgICAgICAgICAgICBmb3JjZSA9IDIuNSwKICAgICAgICAgICAgICAgICAgICBpbnRlcmNlcHR0eXBlID0gMSwKICAgICAgICAgICAgICAgICAgICBwb3dlciA9IDYxNzUsCiAgICAgICAgICAgICAgICAgICAgcG93ZXJyZWdlbiA9IDEzMCwKICAgICAgICAgICAgICAgICAgICBwb3dlcnJlZ2VuZW5lcmd5ID0gcG93ZXJyZWdlbmVuZXJneSwKICAgICAgICAgICAgICAgICAgICByYWRpdXMgPSA1NTAsCiAgICAgICAgICAgICAgICAgICAgcmVwdWxzZXIgPSBmYWxzZSwKICAgICAgICAgICAgICAgICAgICBzbWFydCA9IHRydWUsCiAgICAgICAgICAgICAgICAgICAgc3RhcnRpbmdwb3dlciA9IDIwOTAsCiAgICAgICAgICAgICAgICAgICAgdmlzaWJsZXJlcHVsc2UgPSB0cnVlLAogICAgICAgICAgICAgICAgICAgIGJhZGNvbG9yID0gezEsIDAuMiwgMC4yLCAwLjJ9LAogICAgICAgICAgICAgICAgICAgIGdvb2Rjb2xvciA9IHswLjIsIDEsIDAuMiwgMC4xN30sCiAgICAgICAgICAgICAgICB9LAogICAgICAgICAgICB9CiAgICAgICAgZW5kCiAgICBlbmQKZW5kCg</textarea>
+            <button class="btn-copy" onclick="copyText('mod-2', '-- by CrossGamer Portable shield')">Copy Base64</button>
+        </div>
+
+        <div class="card">
+            <h2 title="--Knockback by CrossGamer">--Knockback by CrossGamer</h2>
+            <textarea id="mod-3" class="base64-content" readonly>LS1Lbm9ja2JhY2sgYnkgQ3Jvc3NHYW1lcgoKaWYgV2VhcG9uRGVmcyB0aGVuCiAgICBmb3IgbmFtZSwgd0RlZiBpbiBwYWlycyhXZWFwb25EZWZzKSBkbwogICAgICAgIGlmIHR5cGUod0RlZikgPT0gInRhYmxlIiBhbmQgd0RlZi53ZWFwb250eXBlIH49ICJTaGllbGQiIHRoZW4KICAgICAgICAgICAgbG9jYWwgZG1nID0gMAogICAgICAgICAgICBpZiB3RGVmLmRhbWFnZSBhbmQgd0RlZi5kYW1hZ2UuZGVmYXVsdCB0aGVuCiAgICAgICAgICAgICAgICBkbWcgPSB3RGVmLmRhbWFnZS5kZWZhdWx0CiAgICAgICAgICAgIGVuZAoKICAgICAgICAgICAgbG9jYWwgcmVsb2FkID0gd0RlZi5yZWxvYWR0aW1lIG9yIDEKICAgICAgICAgICAgbG9jYWwgYnVyc3QgPSB3RGVmLmJ1cnN0IG9yIDEKICAgICAgICAgICAgbG9jYWwgcHJvamVjdGlsZXMgPSB3RGVmLnByb2plY3RpbGVzIG9yIDEKCiAgICAgICAgICAgIGxvY2FsIGRwcyA9IChkbWcgKiBidXJzdCAqIHByb2plY3RpbGVzKSAvIHJlbG9hZAoKICAgICAgICAgICAgbG9jYWwgZGFtYWdlTXVsdCA9IDEwMCAvICgxMDAgKyBkcHMpCgogICAgICAgICAgICBpZiB3RGVmLmRhbWFnZSB0aGVuCiAgICAgICAgICAgICAgICBmb3IgaywgdiBpbiBwYWlycyh3RGVmLmRhbWFnZSkgZG8KICAgICAgICAgICAgICAgICAgICB3RGVmLmRhbWFnZVtrXSA9IG1hdGgubWF4KDAuMSwgdiAqIGRhbWFnZU11bHQpCiAgICAgICAgICAgICAgICBlbmQKICAgICAgICAgICAgZW5kCgogICAgICAgICAgICB3RGVmLmltcHVsc2VmYWN0b3IgPSAod0RlZi5pbXB1bHNlZmFjdG9yIG9yIDApICogMTAwICsgNTAKICAgICAgICAgICAgd0RlZi5pbXB1bHNlYm9vc3QgPSAod0RlZi5pbXB1bHNlYm9vc3Qgb3IgMCkgKiAxMDAgKyA1MAogICAgICAgICAgICB3RGVmLmNyYXRlcm11bHQgPSAod0RlZi5jcmF0ZXJtdWx0IG9yIDApICsgMgogICAgICAgIGVuZAogICAgZW5kCmVuZAoKaWYgVW5pdERlZnMgdGhlbgogICAgZm9yIG5hbWUsIHVEZWYgaW4gcGFpcnMoVW5pdERlZnMpIGRvCiAgICAgICAgaWYgdHlwZSh1RGVmKSA9PSAidGFibGUiIHRoZW4KICAgICAgICAgICAgaWYgbm90IHVEZWYuY2FuZmx5IHRoZW4KICAgICAgICAgICAgICAgIHVEZWYubWFzcyA9IDEKICAgICAgICAgICAgICAgIHVEZWYubXlncmF2aXR5ID0gMC41CiAgICAgICAgICAgICAgICBpZiBub3QgdURlZi5jdXN0b21wYXJhbXMgdGhlbiB1RGVmLmN1c3RvbXBhcmFtcyA9IHt9IGVuZAogICAgICAgICAgICAgICAgdURlZi5jdXN0b21wYXJhbXMuZmFsbF9kYW1hZ2VfbXVsdGlwbGllciA9ICIwIgogICAgICAgICAgICBlbmQKICAgICAgICBlbmQKICAgIGVuZAplbmQ</textarea>
+            <button class="btn-copy" onclick="copyText('mod-3', '--Knockback by CrossGamer')">Copy Base64</button>
+        </div>
+
+        <div class="card">
+            <h2 title="--T4 Eco (Fusion x2, Converter x5)">--T4 Eco (Fusion x2, Converter x5)</h2>
+            <textarea id="mod-4" class="base64-content" readonly>LS1UNCBFY28gKEZ1c2lvbiB4MiwgQ29udmVydGVyIHg1KQpsb2NhbCB1bml0RGVmcyA9IFVuaXREZWZzIG9yIHt9CmxvY2FsIGxvb3Rib3hwbGF0aW51bSA9ICdsb290Ym94cGxhdGludW0nCmxvY2FsIGFybWRmID0gJ2FybWRmJwoKLS0geDIgRnVzaW9uIFJlYWN0b3IKbG9jYWwgZW5lcmd5ID0gewogICAgYnVpbGRwaWMgPSAnb3RoZXIvcmVzb3VyY2VjaGVhdC5kZHMnLAogICAgYnVpbGR0aW1lID0gMjAwMDAwLAogICAgZW5lcmd5Y29zdCA9IDEzMDAwMCwKICAgIGVuZXJneW1ha2UgPSA2MDAwLAogICAgZW5lcmd5c3RvcmFnZSA9IDE4MDAwLAogICAgZXhwbG9kZWFzID0gJ2tvcmdFeHBsb3Npb25TZWxmZCcsCiAgICBoZWFsdGggPSAyMDAwLAogICAgbWV0YWxjb3N0ID0gMTk0MDAsCiAgICBtZXRhbG1ha2UgPSAwLAogICAgcmVjbGFpbWFibGUgPSB0cnVlCn0KCi0tIHg1IEVuZXJneSBDb252ZXJ0ZXIgKEdp4bqjbSAxIG7hu61hIHNvIHbhu5tpIHgxMCkKbG9jYWwgY29udmVydGVyID0gewogICAgYWN0aXZhdGV3aGVuYnVpbHQgPSB0cnVlLAogICAgYnVpbGRwaWMgPSAnbG9vdGJveGVzL0xPT1RCT1hHT0xELkREUycsCiAgICBidWlsZHRpbWUgPSAxNTY1MDAsCiAgICBlbmVyZ3ljb3N0ID0gMjUwMDAwLAogICAgZW5lcmd5bWFrZSA9IDAsCiAgICBleHBsb2RlYXMgPSAnZnVzaW9uRXhwbG9zaW9uJywKICAgIGhlYWx0aCA9IDUwMCwKICAgIG1heHdhdGVyZGVwdGggPSAyMCwKICAgIG1ldGFsY29zdCA9IDQwMDAsCiAgICBvYmplY3RuYW1lID0gJ1VuaXRzL0NPUlVXRlVTLnMzbycsCiAgICBzY3JpcHQgPSAnVW5pdHMvQ09SVVdGVVMuY29iJywKICAgIHNlbGZkZXN0cnVjdGFzID0gJ2Z1c2lvbkV4cGxvc2lvblNlbGZkJwp9Cgpsb2NhbCBjb252ZXJ0ZXJDdXN0b21wYXJhbXMgPSB7CiAgICBlbmVyZ3ljb252X2NhcGFjaXR5ID0gMjUwMCwKICAgIGVuZXJneWNvbnZfZWZmaWNpZW5jeSA9IDAuMDI1MDAsCiAgICBzdWJmb2xkZXIgPSAnQXJtQnVpbGRpbmdzL0xhbmRFY29ub215JywKICAgIHVuaXRncm91cCA9ICdtZXRhbCcsCiAgICBpMThuX2VuX2h1bWFubmFtZSA9ICd4NSBFbmVyZ3kgQ29udmVydGVyJywKICAgIGkxOG5fZW5fdG9vbHRpcCA9ICdDb252ZXJ0cyAyNTAwIGVuZXJneSBpbnRvIDYyLjUgbWV0YWwgcGVyIHNlYycKfQoKbG9jYWwgY29udmVydGVyRmVhdHVyZWRlZnNEZWFkID0gewogICAgYmxvY2tpbmcgPSB0cnVlLAogICAgY2F0ZWdvcnkgPSAnY29ycHNlcycsCiAgICBjb2xsaXNpb252b2x1bWVvZmZzZXRzID0gJzEuODY1MzcxNzA0MSAtMC4wODA3NTA1OTgxNDQ1IDAuOTk0NTYwMjQxNjk5JywKICAgIGNvbGxpc2lvbnZvbHVtZXNjYWxlcyA9ICc4OS45NzYyODc4NDE4IDI3LjMzNjg5ODgwMzcgNzIuNTk4NjQ4MDcxMycsCiAgICBjb2xsaXNpb252b2x1bWV0eXBlID0gJ0JveCcsCiAgICBkYW1hZ2UgPSAxNjA1LAogICAgZmVhdHVyZWRlYWQgPSAnSEVBUCcsCiAgICBmb290cHJpbnR4ID0gNSwKICAgIGZvb3RwcmludHogPSA1LAogICAgaGVpZ2h0ID0gMjAsCiAgICBtZXRhbCA9IDE1NTAsCiAgICBvYmplY3QgPSAnVW5pdHMvY29ydXdmdXNfZGVhZC5zM28nLAogICAgcmVjbGFpbWFibGUgPSB0cnVlCn0KCmxvY2FsIGNvbnZlcnRlckZlYXR1cmVkZWZzSGVhcCA9IHsKICAgIGJsb2NraW5nID0gZmFsc2UsCiAgICBjYXRlZ29yeSA9ICdoZWFwcycsCiAgICBkYW1hZ2UgPSA4MDMsCiAgICBmb290cHJpbnR4ID0gNSwKICAgIGZvb3RwcmludHogPSA1LAogICAgaGVpZ2h0ID0gNCwKICAgIG1ldGFsID0gNjIwLAogICAgb2JqZWN0ID0gJ1VuaXRzL2NvcjVYNUEuczNvJywKICAgIHJlY2xhaW1hYmxlID0gdHJ1ZSwKICAgIHJlc3VycmVjdGFibGUgPSAwCn0KCmxvY2FsIGJ1aWxkZXJOYW1lcyA9IHsKICAgICdhcm1hY2EnLAogICAgJ2FybWFjaycsCiAgICAnYXJtYWN2JywKICAgICdjb3JhY2EnLAogICAgJ2NvcmFjaycsCiAgICAnY29yYWN2JywKICAgICdsZWdhY2EnLAogICAgJ2xlZ2FjaycsCiAgICAnbGVnYWN2Jwp9Cgpmb3Iga2V5LCB2YWx1ZSBpbiBwYWlycyhlbmVyZ3kpIGRvCiAgICB1bml0RGVmc1tsb290Ym94cGxhdGludW1dW2tleV0gPSB2YWx1ZQplbmQKCnVuaXREZWZzW2xvb3Rib3hwbGF0aW51bV0uY3VzdG9tcGFyYW1zLmkxOG5fZW5faHVtYW5uYW1lID0gJ3gyIEZ1c2lvbicKdW5pdERlZnNbbG9vdGJveHBsYXRpbnVtXS5jdXN0b21wYXJhbXMuaTE4bl9lbl90b29sdGlwID0gJ1Byb2R1Y2VzIDYwMDAgRW5lcmd5LCBUcmFuc3BvcnRhYmxlIChWZXJ5IEhhemFyZG91cyknCgpmb3Iga2V5LCB2YWx1ZSBpbiBwYWlycyhjb252ZXJ0ZXIpIGRvCiAgICB1bml0RGVmc1thcm1kZl1ba2V5XSA9IHZhbHVlCmVuZAoKZm9yIGtleSwgdmFsdWUgaW4gcGFpcnMoY29udmVydGVyQ3VzdG9tcGFyYW1zKSBkbwogICAgdW5pdERlZnNbYXJtZGZdLmN1c3RvbXBhcmFtc1trZXldID0gdmFsdWUKZW5kCgpmb3Iga2V5LCB2YWx1ZSBpbiBwYWlycyhjb252ZXJ0ZXJGZWF0dXJlZGVmc0RlYWQpIGRvCiAgICB1bml0RGVmc1thcm1kZl0uZmVhdHVyZWRlZnMuZGVhZFtrZXldID0gdmFsdWUKZW5kCmZvciBrZXksIHZhbHVlIGluIHBhaXJzKGNvbnZlcnRlckZlYXR1cmVkZWZzSGVhcCkgZG8KICAgIHVuaXREZWZzW2FybWRmXS5mZWF0dXJlZGVmcy5oZWFwW2tleV0gPSB2YWx1ZQplbmQKCmZvciBpID0gMSwgI2J1aWxkZXJOYW1lcyBkbwogICAgbG9jYWwgYnVpbGRlck5hbWUgPSBidWlsZGVyTmFtZXNbaV0KICAgIGxvY2FsIG5CdWlsZE9wdGlvbnMgPSAjdW5pdERlZnNbYnVpbGRlck5hbWVdLmJ1aWxkb3B0aW9ucwogICAgdW5pdERlZnNbYnVpbGRlck5hbWVdLmJ1aWxkb3B0aW9uc1tuQnVpbGRPcHRpb25zICsgMV0gPSBhcm1kZgogICAgdW5pdERlZnNbYnVpbGRlck5hbWVdLmJ1aWxkb3B0aW9uc1tuQnVpbGRPcHRpb25zICsgMl0gPSBsb290Ym94cGxhdGludW0KZW5k</textarea>
+            <button class="btn-copy" onclick="copyText('mod-4', '--T4 Eco (Fusion x2, Converter x5)')">Copy Base64</button>
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast">Đã copy!</div>
+
+    <script>
+        function showToast(message) {
+            var toast = document.getElementById("toast");
+            toast.innerText = message;
+            toast.className = "toast show";
+            setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        function copyText(id, modName) {
+            var text = document.getElementById(id).value;
+            navigator.clipboard.writeText(text).then(function() {
+                showToast("Đã copy: " + modName);
+            }, function(err) {
+                console.error('Lỗi khi copy: ', err);
+                showToast("Lỗi khi copy!");
+            });
+        }
+
+        function copyAll() {
+            var textareas = document.querySelectorAll('.base64-content');
+            var allText = "";
+            textareas.forEach(function(ta, index) {
+                var modNum = index + 1;
+                allText += "!bset tweakdefs" + modNum + " " + ta.value + "\n";
+            });
+            navigator.clipboard.writeText(allText.trim()).then(function() {
+                showToast("Đã copy toàn bộ tất cả các Mods!");
+            }, function(err) {
+                console.error('Lỗi khi copy: ', err);
+                showToast("Lỗi khi copy!");
+            });
+        }
+    </script>
+</body>
+</html>
